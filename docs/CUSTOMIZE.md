@@ -1,7 +1,18 @@
 # Anpassung
 
-Die Haushaltsdaten liegen in **`/config/jarvis.json`**. Nach Änderungen Home
-Assistant neu starten, damit die lokalen Intents die neuen Entitäten laden.
+Die Haushaltsdaten liegen in **`/config/jarvis.json`**. Sie können entweder im
+Browser über **Einstellungen > Geräte & Dienste > Diwie AI Broker >
+Konfigurieren** oder manuell bearbeitet werden. Nach manuellen Änderungen Home
+Assistant neu starten oder die Integration neu laden.
+
+## Browser-Konfiguration
+
+Beim Hinzufügen der Integration **Diwie AI Broker** im Browser wird zuerst
+„Jarvis lokal einrichten“ mit Wetterentität und Einkaufsliste eingerichtet.
+Alle weiteren Felder (Kalender, Kiosk, Sauger, Kühlschrank, Musik, Radio) sind
+über **Konfigurieren** erreichbar. Die Formularwerte werden direkt in
+`/config/jarvis.json` gespeichert; die Integration wird danach automatisch neu
+geladen.
 
 ## Beispiel
 
@@ -11,8 +22,9 @@ Siehe [`config/jarvis.config.example.json`](../config/jarvis.config.example.json
 
 | Schlüssel | Bedeutung |
 |---|---|
-| `shopping_todo_entity` | Home-Assistant-`todo.*`-Entität der Einkaufsliste (z. B. `todo.shopping_list`). Wird in `intents.yaml` eingesetzt. |
-| `calendar.family`, `calendar.school`, `calendar.choir`, `calendar.birthday`, `calendar.holiday`, `calendar.vacation`, `calendar.waste` | Listen vollständiger `calendar.*`-Entitäten für die jeweilige Kalendergruppe. Leere Gruppen werden übersprungen. |
+| `weather_entity` | Home-Assistant-`weather.*`-Entität für lokale Wetterfragen. Leer lassen, dann wird automatisch die erste verfügbare Wetterentität verwendet. |
+| `shopping_todo_entity` | Home-Assistant-`todo.*`-Entität der Einkaufsliste (z. B. `todo.shopping_list`). |
+| `calendar.family`, `calendar.school`, `calendar.choir`, `calendar.birthday`, `calendar.holiday`, `calendar.vacation`, `calendar.waste` | Listen vollständiger `calendar.*`-Entitäten für die jeweilige Kalendergruppe. Leere Gruppen melden, dass kein Kalender konfiguriert ist. |
 | `calendar.extra` | Weitere `calendar.*`-Entitäten für die allgemeinen Kalenderfragen („Was steht heute an?“). |
 | `kiosk.temperatures.kitchen/living/outside/garden` | Objekt mit `label` und `entity` (`sensor.*` mit Einheit °C). Die Schlüssel entsprechen den Kiosk-Intents. |
 | `kiosk.fuel_stations` | Liste aus `{ "label": "...", "entity": "sensor.*" }` mit E10-Preisen (Einheit €). |
@@ -28,20 +40,24 @@ Siehe [`config/jarvis.config.example.json`](../config/jarvis.config.example.json
 
 ## Einkaufsliste
 
-`intents.yaml` wird vom Installer mit `shopping_todo_entity` erzeugt. Die
-Satzmuster liegen in `custom_sentences/de/jarvis_einkaufsliste.yaml`.
+Die Einkaufslisten-Intents sind in Python umgesetzt und nutzen die unter
+`shopping_todo_entity` eingetragene `todo.*`-Entität. Die Satzmuster liegen in
+`custom_sentences/de/jarvis_einkaufsliste.yaml` und werden von der Integration
+automatisch nach `/config/custom_sentences/de/` kopiert. Ein `intents.yaml` wird
+nicht mehr benötigt.
 
 ## Satzmuster und Räume
 
-Die deutschen Satzmuster unter `/config/custom_sentences/de/` können frei
+Die deutschen Satzmuster unter `/config/custom_sentences/de/` werden beim
+Einrichten der Integration aus dem Paket kopiert und können danach frei
 angepasst werden. Die Kiosk-Fragen heißen standardmäßig nach Küche, Wohnzimmer,
 Stube, Gartenhaus, E10 und Rocki/Staubsauger; bei anderen Raum- oder Gerätenamen
 die YAML-Datei `diwie_kiosk.yaml` und die Zuordnung in `kiosk.temperatures`
-entsprechend ändern.
+entsprechend ändern. Nach Änderungen an Satzmustern Home Assistant neu starten.
 
 ## Plex-Playlists
 
-`script.jarvis_plex_playlists` muss in Home Assistant vorhanden sein und eine
+`music.playlists_script` muss in Home Assistant vorhanden sein und eine
 Liste `playlists` aus Paaren `[media_content_id, titel]` zurückgeben. Beispiel
 für eigene Anpassung in `scripts.yaml` (Bibliotheks-ID und Player ersetzen):
 

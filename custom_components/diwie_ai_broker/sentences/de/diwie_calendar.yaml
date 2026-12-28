@@ -1,0 +1,125 @@
+{
+  "language": "de",
+  "intents": {
+    "DiwieCalendarToday": {
+      "data": [
+        {
+          "sentences": [
+            "Was steht heute an",
+            "Welche Termine haben wir heute",
+            "Welche Termine habe ich heute",
+            "Habe ich heute Termine",
+            "Haben wir heute Termine",
+            "Was habe ich heute vor",
+            "Was haben wir heute vor",
+            "Was steht heute auf dem Kalender",
+            "Was steht heute im Kalender"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarTomorrow": {
+      "data": [
+        {
+          "sentences": [
+            "Was steht morgen an",
+            "Welche Termine haben wir morgen",
+            "Welche Termine habe ich morgen",
+            "Habe ich morgen Termine",
+            "Haben wir morgen Termine",
+            "Was habe ich morgen vor",
+            "Was haben wir morgen vor",
+            "Was steht morgen auf dem Kalender",
+            "Was steht morgen im Kalender"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarWeek": {
+      "data": [
+        {
+          "sentences": [
+            "Was steht diese Woche an",
+            "Welche Termine habe ich diese Woche",
+            "Welche Termine haben wir diese Woche",
+            "Habe ich diese Woche Termine",
+            "Was habe ich diese Woche vor",
+            "Was steht diese Woche im Kalender"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarNextDays": {
+      "data": [
+        {
+          "sentences": [
+            "Welche Termine haben wir in den nächsten sieben Tagen"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarFamily": {
+      "data": [
+        {
+          "sentences": [
+            "Welche Familientermine stehen an"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarSchool": {
+      "data": [
+        {
+          "sentences": [
+            "Welche Schultermine stehen an"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarChoir": {
+      "data": [
+        {
+          "sentences": [
+            "Wann ist die nächste Chorprobe"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarBirthday": {
+      "data": [
+        {
+          "sentences": [
+            "Wer hat demnächst Geburtstag"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarHoliday": {
+      "data": [
+        {
+          "sentences": [
+            "Wann ist der nächste Feiertag"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarVacation": {
+      "data": [
+        {
+          "sentences": [
+            "Wann sind die nächsten Ferien"
+          ]
+        }
+      ]
+    },
+    "DiwieCalendarWaste": {
+      "data": [
+        {
+          "sentences": [
+            "Wann wird der Müll abgeholt"
+          ]
+        }
+      ]
+    }
+  }
+}

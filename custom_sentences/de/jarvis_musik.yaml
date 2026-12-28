@@ -1,0 +1,141 @@
+language: de
+intents:
+  JarvisMusicStatus:
+    data:
+      - sentences:
+          - "was spielt gerade"
+          - "was spielt jetzt"
+          - "was spielt momentan"
+          - "was spielt gerade für musik"
+          - "was spielt gerade in der küche"
+          - "was spielt in der küche"
+          - "was läuft gerade"
+          - "was läuft jetzt"
+          - "was läuft in der küche"
+          - "was hörst du"
+          - "was hörst du gerade"
+          - "welche musik spielt"
+          - "welche musik spielt gerade"
+          - "welche musik spielt jetzt"
+          - "welche musik spielt in der küche"
+          - "welche musik läuft"
+          - "welche musik läuft gerade"
+          - "welche musik läuft in der küche"
+          - "welcher titel läuft"
+          - "welcher titel läuft gerade"
+          - "welcher titel spielt"
+          - "welcher song läuft"
+          - "welcher song läuft gerade"
+          - "welcher track läuft"
+  JarvisMusicPlay:
+    data:
+      - sentences:
+          - "spiele musik"
+          - "spiel musik"
+          - "musik an"
+          - "mach musik an"
+          - "mach die musik an"
+          - "mach die musik wieder an"
+          - "musik wieder an"
+          - "spiele die musik"
+          - "musik weiter"
+          - "spiele musik weiter"
+          - "spiel musik weiter"
+          - "setze die musik fort"
+          - "setz die musik fort"
+          - "musik fortsetzen"
+          - "spiele musik in der küche"
+          - "spiel musik in der küche"
+  JarvisMusicPause:
+    data:
+      - sentences:
+          - "pausiere die musik"
+          - "pausiere musik"
+          - "pause"
+          - "musik pause"
+          - "pause musik"
+          - "musik aus"
+          - "mach die musik aus"
+          - "mach musik aus"
+          - "schalte die musik aus"
+          - "stoppe die musik"
+          - "stoppe musik"
+          - "stopp die musik"
+          - "stoppe die musik in der küche"
+          - "musik stoppen"
+          - "musik anhalten"
+          - "halt die musik an"
+  JarvisMusicNext:
+    data:
+      - sentences:
+          - "nächster titel"
+          - "nächsten titel"
+          - "nächster song"
+          - "nächsten song"
+          - "nächstes lied"
+          - "nächster track"
+          - "nächsten track"
+          - "titel überspringen"
+          - "überspringe den titel"
+          - "überspringe titel"
+          - "überspringe den song"
+          - "spring zum nächsten titel"
+          - "spring zum nächsten lied"
+          - "weiter zum nächsten titel"
+          - "nächster"
+  JarvisMusicPrevious:
+    data:
+      - sentences:
+          - "vorheriger titel"
+          - "vorherigen titel"
+          - "vorheriges lied"
+          - "vorheriger song"
+          - "letzter titel"
+          - "letzten titel"
+          - "zurück zum letzten titel"
+          - "vorheriger track"
+          - "vorherigen track"
+          - "titel zurück"
+  JarvisMusicLouder:
+    data:
+      - sentences:
+          - "mach die musik lauter"
+          - "mach musik lauter"
+          - "dreh die musik lauter"
+          - "musik lauter"
+          - "erhöhe die lautstärke"
+          - "lautstärke erhöhen"
+          - "musik lautstärke erhöhen"
+  JarvisMusicQuieter:
+    data:
+      - sentences:
+          - "mach die musik leiser"
+          - "mach musik leiser"
+          - "dreh die musik leiser"
+          - "musik leiser"
+          - "verringere die lautstärke"
+          - "lautstärke verringern"
+          - "musik lautstärke verringern"
+  JarvisMusicPlaylists:
+    data:
+      - sentences:
+          - "welche playlists gibt es"
+          - "welche playlists habe ich"
+          - "welche musik playlists gibt es"
+          - "zeig mir die playlists"
+          - "liste die playlists auf"
+          - "spiele plex playlists"
+          - "spiel plex playlists"
+  JarvisMusicPlaylist:
+    data:
+      - sentences:
+          - "spiele [bitte] [die] playlist {playlist}"
+          - "spiel [bitte] [die] playlist {playlist}"
+          - "starte [bitte] [die] playlist {playlist}"
+          - "starte [bitte] [die] plex playlist {playlist}"
+          - "spiele [bitte] [die] plex playlist {playlist}"
+          - "spiel [bitte] [die] plex playlist {playlist}"
+          - "spiele [bitte] {playlist} playlist"
+lists:
+  playlist:
+    wildcard: true

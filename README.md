@@ -1,12 +1,18 @@
 # Jarvis Home Assistant
 
 Ein lokaler, deutschsprachiger Familien-Sprachassistent auf Basis von Home
-Assistant Assist. Dieses öffentliche Projekt stellt eine **fertige
-Installationsdistribution** bereit: Installer, Konfigurationsvorlage,
-Laufzeitpaket und Demo-Video – kein vollständiges Entwicklungs-Repository mit
-Firmware-Quellen oder internen Dateien.
+Assistant Assist. Dieses öffentliche Projekt stellt eine schlanke
+Installationsdistribution bereit: Marketplace-fähige Integration,
+Konfigurationsvorlage, optionaler SSH-Installer und Demo-Video – ohne das
+vollständige interne Entwicklungs-Repository mit Firmware-Quellen, Tests oder
+privaten Dateien.
+
+**Projektseiten:** [GitHub](https://github.com/Diwie/public-jarvis-home-assistant) ·
+[Gitea-Spiegel](https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant)
 
 ## Demo
+
+[![Jarvis Display Demo](docs/assets/demo-frame.jpg)](media/jarvis-display-demo-2026-12-28.mp4)
 
 <video controls width="100%" src="media/jarvis-display-demo-2026-12-28.mp4"></video>
 
@@ -16,44 +22,63 @@ Firmware-Quellen oder internen Dateien.
 
 - Lokale Intents für Uhrzeit, Datum, Feiertage, Wetter, Regen, Kalender,
   Einkaufsliste, Gedächtnis, Kiosk-Fragen, Plex-Musik und Radio.
-- Plex-Playlists mit kurzem Cache, Sprechpausen und konfigurierbarem Rocki-Staubsauger
-  (Status/Wasserknappheit).
+- Einkaufsliste, Kalender, Temperatur-/Tankstellen-/Warnsensoren,
+  Saugerstatus, Kühlschranktür, Musik- und Radio-Player werden im Browser
+  konfiguriert und in `/config/jarvis.json` gespeichert.
+- Die Integration bringt ihre deutschen Satzmuster selbst mit und kopiert sie
+  beim Einrichten nach `/config/custom_sentences/de/`.
 - Optionaler Anschluss an einen eigenen Diwie AI Broker für allgemeine
   Wissens-/Übersetzungsfragen und explizite Websuche; kein automatischer
   Cloud- oder Ollama-Fallback.
-- Anpassbare Entitäten über `/config/jarvis.json`.
 
-## Schnellinstallation (Home Assistant SSH)
+<!-- ha-marketplace:exclude-start -->
+## Installation im Browser (Home Assistant Marketplace)
 
-Voraussetzungen: Home Assistant, SSH-Zugang (z. B. Advanced SSH & Web Terminal)
-mit `python3`.
+Voraussetzung: Home Assistant 2026.11 oder neuer mit dem eingebauten
+**Marketplace** und einer GitHub-Verbindung in Home Assistant.
+
+1. **Einstellungen > Marketplace** öffnen.
+2. Oben rechts **Add from link** wählen und
+   `https://github.com/Diwie/public-jarvis-home-assistant` eintragen
+   (Typ **Integration**, falls gefragt).
+3. Das Repository öffnen und **Install** wählen.
+4. Der Einrichtungsdialog öffnet sich:
+   - **Jarvis lokal einrichten (ohne Broker)** wählen,
+   - Wetterentität und Einkaufsliste auswählen und bestätigen.
+5. Nach der Installation **Home Assistant neu starten**, damit die neuen
+   Satzmuster geladen werden.
+6. Unter **Einstellungen > Geräte & Dienste > Diwie AI Broker > Konfigurieren**
+   alle weiteren Entitäten (Kalender, Kiosk, Staubsauger, Kühlschrank, Musik,
+   Radio) bequem im Browser zuweisen.
+
+Der Diwie AI Broker ist optional und wird nicht automatisch aktiviert.
+
+## Alternative: Installation per SSH/Webterminal
+
+Im Home-Assistant-Add-on **Advanced SSH & Web Terminal** (oder per SSH) mit
+`python3`:
 
 ```bash
-curl -fsSLO https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main/config/jarvis.config.example.json
-cp jarvis.config.example.json /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/config/jarvis.config.example.json -o /config/jarvis.json
 nano /config/jarvis.json
-curl -fsSL https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main/install.sh | bash -s -- --config /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/install.sh | bash -s -- --config /config/jarvis.json
 ```
 
-Der Installer lädt das geprüfte Release-ZIP, sichert bestehende Dateien,
-installiert die Integration und Satzmuster und erzeugt `intents.yaml`.
-Anschließend in `/config/configuration.yaml` ergänzen:
+Danach Home Assistant neu starten. Der Installer prüft die SHA256-Summe, sichert
+bestehende Dateien und installiert Integration, Satzmuster und `jarvis.json`.
+Bei Verwendung des Gitea-Spiegels die Gitea-Raw-URL als `--base-url` übergeben:
 
-```yaml
-diwie_ai_broker:
-  weather_entity: weather.forecast_home
-intent_script: !include intents.yaml
-```
+`https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main`
 
-Danach Home Assistant neu starten. Details:
-[Installation](docs/INSTALL.md) · [Anpassung](docs/CUSTOMIZE.md).
+Details: [Installation](docs/INSTALL.md) · [Anpassung](docs/CUSTOMIZE.md).
+<!-- ha-marketplace:exclude-end -->
 
 ## Anpassung
 
-Alle Haushalts-Entitäten werden in `/config/jarvis.json` konfiguriert:
-Einkaufsliste, Kalendergruppen, Temperatursensoren, Tankstellen, Warnsensoren,
-Rocki-Status/Wasser, Kühlschranktür, Plex-Player/Playlist-Skript und Radio-Player.
-Siehe [CUSTOMIZE.md](docs/CUSTOMIZE.md).
+Alle Haushalts-Entitäten werden in `/config/jarvis.json` gespeichert und können
+über den Browser-Dialog **Konfigurieren** bearbeitet werden. Die Schlüssel und
+Beispiele stehen in [`docs/CUSTOMIZE.md`](docs/CUSTOMIZE.md) und
+[`config/jarvis.config.example.json`](config/jarvis.config.example.json).
 
 ## Lizenz und Namensnennung
 
@@ -68,8 +93,10 @@ bearbeitete Fassungen sind als bearbeitet zu kennzeichnen. Details stehen in
 
 ## English summary
 
-Public distribution of the Jarvis Home Assistant assistant: installer,
-versioned runtime package, configurable entity map (`/config/jarvis.json`) and
-demo video. Local intents work offline; the Diwie AI Broker is optional and
-never automatically falls back to cloud/other model routes. Licensed under
-Apache-2.0 with required attribution **“Diwie / Steve Jüstel”** (see `NOTICE`).
+Public distribution of the Jarvis Home Assistant assistant. Install it in the
+Home Assistant 2026.11+ **Marketplace** from the GitHub repository link above,
+then configure weather, shopping list and other entities in the browser.
+Custom German sentences are deployed automatically; an optional Diwie AI Broker
+can be connected separately without automatic cloud/other model fallback.
+Licensed under Apache-2.0 with required attribution **“Diwie / Steve Jüstel”**
+(see `NOTICE`).

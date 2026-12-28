@@ -1,0 +1,47 @@
+language: de
+intents:
+  DiwieWeatherToday:
+    data:
+      - sentences:
+          - "Wie wird das Wetter heute"
+          - "Wie ist das Wetter heute"
+          - "Wird das Wetter heute"
+          - "Wie wird heute das Wetter"
+  DiwieRainToday:
+    data:
+      - sentences:
+          - "Regnet es heute"
+          - "Wird es heute regnen"
+          - "Gibt es heute Regen"
+  DiwieRainTomorrow:
+    data:
+      - sentences:
+          - "Regnet es morgen"
+          - "Wird es morgen regnen"
+          - "Gibt es morgen Regen"
+  DiwieWeatherTomorrow:
+    data:
+      - sentences:
+          - "Wie wird das Wetter morgen"
+          - "Wird das Wetter morgen"
+          - "Wie wird morgen das Wetter"
+  DiwieTemperatureToday:
+    data:
+      - sentences:
+          - "Wie warm wird es heute"
+          - "Welche Temperaturen gibt es heute"
+  DiwieTemperatureTomorrow:
+    data:
+      - sentences:
+          - "Wie warm wird es morgen"
+          - "Welche Temperaturen gibt es morgen"
+  DiwieUmbrellaToday:
+    data:
+      - sentences:
+          - "Brauche ich heute einen Regenschirm"
+          - "Benötige ich heute einen Regenschirm"
+  DiwieUmbrellaTomorrow:
+    data:
+      - sentences:
+          - "Brauche ich morgen einen Regenschirm"
+          - "Benötige ich morgen einen Regenschirm"

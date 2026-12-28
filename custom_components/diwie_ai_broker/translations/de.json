@@ -1,0 +1,91 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Jarvis einrichten",
+        "description": "Richte die lokalen Jarvis-Funktionen ein oder verbinde optional einen Diwie AI Broker.",
+        "menu_options": {
+          "local": "Jarvis lokal einrichten (ohne Broker)",
+          "broker": "Diwie AI Broker verbinden (optional)"
+        }
+      },
+      "local": {
+        "title": "Jarvis lokal einrichten",
+        "description": "Wähle Wetterentität und Einkaufsliste. Weitere Entitäten können später unter Konfigurieren zugewiesen werden.",
+        "data": {
+          "weather_entity": "Wetterentität",
+          "shopping_todo_entity": "Einkaufsliste (Todo-Entität)"
+        }
+      },
+      "confirm": {
+        "title": "Gefundener Diwie AI Broker",
+        "description": "Zugriffsschlüssel und SHA-256-Zertifikatsfingerabdruck unabhängig von der Erkennung eingeben. Die Verbindung wird vor dem Einrichten geprüft.",
+        "data": {
+          "host": "Hostname",
+          "port": "HTTPS-Port",
+          "token": "Zugriffsschlüssel",
+          "fingerprint": "SHA-256-Zertifikatsfingerabdruck"
+        }
+      },
+      "broker": {
+        "title": "Diwie AI Broker verbinden",
+        "description": "Zugriffsschlüssel und SHA-256-Zertifikatsfingerabdruck unabhängig von der Erkennung eingeben. Die Verbindung wird vor dem Einrichten geprüft.",
+        "data": {
+          "host": "Hostname",
+          "port": "HTTPS-Port",
+          "token": "Zugriffsschlüssel",
+          "fingerprint": "SHA-256-Zertifikatsfingerabdruck"
+        }
+      }
+    },
+    "error": {
+      "identity_mismatch": "Die Broker-Identität stimmt nicht überein.",
+      "invalid_auth": "Zugriff verweigert.",
+      "certificate_mismatch": "Der Zertifikatsfingerabdruck stimmt nicht überein.",
+      "cannot_connect": "Verbindung zum Broker nicht möglich.",
+      "invalid_input": "Ungültige Eingabe oder nicht unterstützter Broker."
+    },
+    "abort": {
+      "invalid_discovery": "Nicht unterstützte Broker-Ankündigung.",
+      "already_configured": "Diese Einrichtung ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Jarvis-Einstellungen",
+        "description": "Ordne die Home-Assistant-Entitäten für die lokalen Intents zu. Felder leer lassen, wenn sie nicht verwendet werden.",
+        "data": {
+          "weather_entity": "Wetterentität",
+          "shopping_todo_entity": "Einkaufsliste (Todo-Entität)",
+          "calendar_family": "Familienkalender",
+          "calendar_school": "Schulkalender",
+          "calendar_choir": "Chorkalender",
+          "calendar_birthday": "Geburtstagskalender",
+          "calendar_holiday": "Feiertagskalender",
+          "calendar_vacation": "Ferienkalender",
+          "calendar_waste": "Müllabfuhrkalender",
+          "calendar_extra": "Weitere Kalender",
+          "kiosk_kitchen_entity": "Küchen-Temperatursensor",
+          "kiosk_living_entity": "Wohnzimmer-Temperatursensor",
+          "kiosk_outside_entity": "Außen-Temperatursensor",
+          "kiosk_garden_entity": "Gartenhaus-Temperatursensor",
+          "kiosk_fuel_stations": "Tankstellen-Preissensoren",
+          "kiosk_warning_entities": "Warnsensoren",
+          "kiosk_vacuum_name": "Sprechname des Staubsaugers",
+          "kiosk_vacuum_status_entity": "Staubsauger-Statussensor",
+          "kiosk_vacuum_water_entity": "Staubsauger-Wasserknappheitssensor",
+          "kiosk_fridge_entity": "Kühlschranktürsensor",
+          "music_media_player": "Musik-Player",
+          "music_playlists_script": "Playlist-Skript",
+          "radio_media_player": "Radio-Player",
+          "radio_name": "Sprechname des Radios"
+        }
+      }
+    },
+    "error": {
+      "invalid_input": "Ungültige Entitäts-ID oder Einstellungen konnten nicht gespeichert werden."
+    }
+  }
+}

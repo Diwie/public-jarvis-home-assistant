@@ -1,0 +1,43 @@
+language: de
+intents:
+  JarvisDaysUntil:
+    data:
+      - sentences:
+          - "wie viele tage bis {holiday}"
+          - "wie viele tage sind es bis {holiday}"
+          - "wie viele tage sind es noch bis {holiday}"
+          - "wie viele tage noch bis {holiday}"
+          - "in wie vielen tagen ist {holiday}"
+          - "wie lange bis {holiday}"
+          - "wie lange ist es bis {holiday}"
+          - "wie lange ist es noch bis {holiday}"
+          - "wie lange noch bis {holiday}"
+          - "bis {holiday} sind es wie viele tage"
+          - "bis {holiday} dauert es noch wie viele tage"
+        slots:
+          list: holiday
+  JarvisHolidayDate:
+    data:
+      - sentences:
+          - "wann ist {holiday}"
+          - "auf welchen tag fällt {holiday}"
+          - "wann ist dieses jahr {holiday}"
+          - "wann ist {holiday} dieses jahr"
+          - "wann ist nächstes jahr {holiday}"
+        slots:
+          list: holiday
+lists:
+  holiday:
+    values:
+      - in: "weihnachten"
+        out: "weihnachten"
+      - in: "weihnachtstag"
+        out: "weihnachten"
+      - in: "heiligabend"
+        out: "heiligabend"
+      - in: "silvester"
+        out: "silvester"
+      - in: "neujahr"
+        out: "neujahr"
+      - in: "ostern"
+        out: "ostern"

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Set up Jarvis",
+        "description": "Set up the local Jarvis assistant or connect an optional Diwie AI Broker.",
+        "menu_options": {
+          "local": "Set up local Jarvis (no broker)",
+          "broker": "Connect Diwie AI Broker (optional)"
+        }
+      },
+      "local": {
+        "title": "Set up local Jarvis",
+        "description": "Select your weather entity and shopping list. More entities can be assigned later under Configure.",
+        "data": {
+          "weather_entity": "Weather entity",
+          "shopping_todo_entity": "Shopping list (todo entity)"
+        }
+      },
+      "confirm": {
+        "title": "Discovered Diwie AI Broker",
+        "description": "Enter the access token and certificate fingerprint obtained independently of discovery. The connection is verified before setup.",
+        "data": {
+          "host": "Host name",
+          "port": "HTTPS port",
+          "token": "Access token",
+          "fingerprint": "SHA-256 certificate fingerprint"
+        }
+      },
+      "broker": {
+        "title": "Connect Diwie AI Broker",
+        "description": "Enter the access token and certificate fingerprint obtained independently of discovery. The connection is verified before setup.",
+        "data": {
+          "host": "Host name",
+          "port": "HTTPS port",
+          "token": "Access token",
+          "fingerprint": "SHA-256 certificate fingerprint"
+        }
+      }
+    },
+    "error": {
+      "identity_mismatch": "The broker identity does not match.",
+      "invalid_auth": "Access denied.",
+      "certificate_mismatch": "The certificate fingerprint does not match.",
+      "cannot_connect": "Cannot connect to the broker.",
+      "invalid_input": "Invalid input or unsupported broker."
+    },
+    "abort": {
+      "invalid_discovery": "Unsupported broker announcement.",
+      "already_configured": "This integration setup is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Jarvis settings",
+        "description": "Assign the Home Assistant entities used by the local intents. Leave fields empty if you do not use them.",
+        "data": {
+          "weather_entity": "Weather entity",
+          "shopping_todo_entity": "Shopping list (todo entity)",
+          "calendar_family": "Family calendars",
+          "calendar_school": "School calendars",
+          "calendar_choir": "Choir calendars",
+          "calendar_birthday": "Birthday calendars",
+          "calendar_holiday": "Holiday calendars",
+          "calendar_vacation": "Vacation calendars",
+          "calendar_waste": "Waste collection calendars",
+          "calendar_extra": "Additional calendars",
+          "kiosk_kitchen_entity": "Kitchen temperature sensor",
+          "kiosk_living_entity": "Living room temperature sensor",
+          "kiosk_outside_entity": "Outside temperature sensor",
+          "kiosk_garden_entity": "Garden house temperature sensor",
+          "kiosk_fuel_stations": "Fuel price sensors",
+          "kiosk_warning_entities": "Warning sensors",
+          "kiosk_vacuum_name": "Vacuum spoken name",
+          "kiosk_vacuum_status_entity": "Vacuum status sensor",
+          "kiosk_vacuum_water_entity": "Vacuum water shortage sensor",
+          "kiosk_fridge_entity": "Fridge door sensor",
+          "music_media_player": "Music media player",
+          "music_playlists_script": "Playlist script",
+          "radio_media_player": "Radio media player",
+          "radio_name": "Radio spoken name"
+        }
+      }
+    },
+    "error": {
+      "invalid_input": "Invalid entity ID or settings could not be saved."
+    }
+  }
+}

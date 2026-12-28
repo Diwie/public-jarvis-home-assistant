@@ -1,4 +1,5 @@
 {
+  "weather_entity": "weather.forecast_home",
   "shopping_todo_entity": "todo.shopping_list",
   "calendar": {
     "family": ["calendar.family"],

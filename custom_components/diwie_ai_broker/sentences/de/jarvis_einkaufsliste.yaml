@@ -1,0 +1,45 @@
+language: de
+intents:
+  JarvisAlexaShoppingComplete:
+    data:
+      - sentences:
+          - "(streiche|entferne) {item} von (meiner|der|die|unserer) Einkaufsliste"
+          - "hake {item} auf (meiner|der|die|unserer) Einkaufsliste ab"
+          - "{item} auf (meiner|der|die|unserer) Einkaufsliste abhaken"
+          - "{item} auf (meiner|der|die|unserer) Einkaufsliste abstreichen"
+          - "(hak|hacke|hack) {item} auf (meiner|der|die|unserer) Einkaufsliste ab"
+          - "{item} habe ich gekauft"
+          - "ich habe {item} gekauft"
+          - "wir haben schon {item}"
+  JarvisAlexaShoppingCheck:
+    data:
+      - sentences:
+          - "ist {item} auf (meiner|der|die|unserer) Einkaufsliste"
+          - "steht {item} auf (meiner|der|die|unserer) Einkaufsliste"
+          - "habe ich {item} auf (meiner|der|die|unserer) Einkaufsliste"
+  JarvisAlexaShoppingRead:
+    data:
+      - sentences:
+          - "was (steht|spielt) auf (meiner|der|meine|die|unserer) Einkaufsliste"
+          - "was ist auf (meiner|der|meine|die|unserer) Einkaufsliste"
+          - "was (steht|ist) auf Einkaufsliste"
+          - "lies (mir|) (meine|die|unsere) Einkaufsliste vor"
+  JarvisAlexaShoppingAdd:
+    data:
+      - sentences:
+          - "wir brauchen noch {item}"
+          - "noch {item} auf (meine|die|unsere) Einkaufsliste"
+          - "bitte {item} auf (meine|die|unsere) Einkaufsliste"
+          - "(setze|füge|schreibe|packe) {item} (auf|zur|in die|auf die|auf meine) Einkaufsliste"
+          - "(packe|setze) {item} auf (meine|die|unsere) Einkaufsliste"
+          - "(setze|füge|schreibe|packe) {item} (auf|zur|in die|auf die) (Einkaufslüsse|Einkaufslüste|Einkaufsliste)"
+          - "(setze|packe) {item} auf (meine|die) (Einkaufslüsse|Einkaufslüste)"
+          - "(setze|fetze|füge|packe) {item} (auf|zur|in die) (Eingafsliste|Einkaufslüsse|Einkaufslüste|Einkaufsliste)"
+          - "{item} auf (meine|die|unsere) Einkaufsliste"
+          - "{item} auf Einkaufsliste"
+          - "{item} auf (meine|die) (Einkaufslüsse|Einkaufslüste)"
+        slots:
+          list: alexa
+lists:
+  item:
+    wildcard: true

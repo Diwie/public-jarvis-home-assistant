@@ -20,9 +20,8 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
-DEFAULT_BASE = "https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main"
-DEFAULT_VERSION = "0.1.0"
-MARKER = "# Jarvis public shopping intents"
+DEFAULT_BASE = "https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main"
+DEFAULT_VERSION = "0.2.0"
 ENTITY_RE = re.compile(r"^[a-z][a-z0-9_]*\.[a-z0-9_]+$")
 
 
@@ -36,32 +35,46 @@ def validate_entity(value, name):
         fail(f"{name} muss eine gültige Home-Assistant-Entität sein (z. B. todo.shopping_list), erhalten: {value!r}")
 
 
+def validate_optional_entity(value, name):
+    if value in (None, ""):
+        return
+    validate_entity(value, name)
+
+
+def validate_entity_list(value, name):
+    if not isinstance(value, list) or any(
+        not isinstance(item, str) or not ENTITY_RE.fullmatch(item) for item in value
+    ):
+        fail(f"{name} muss eine Liste gültiger Entitäten sein.")
+
+
 def validate_config(config):
     if not isinstance(config, dict):
         fail("jarvis.json muss ein JSON-Objekt sein.")
-    validate_entity(config.get("shopping_todo_entity"), "shopping_todo_entity")
+    validate_optional_entity(config.get("weather_entity"), "weather_entity")
+    validate_optional_entity(config.get("shopping_todo_entity"), "shopping_todo_entity")
     calendar = config.get("calendar")
     if not isinstance(calendar, dict):
         fail("calendar muss ein Objekt sein.")
     for key in ("family", "school", "choir", "birthday", "holiday", "vacation", "waste", "extra"):
-        value = calendar.get(key, [])
-        if not isinstance(value, list) or any(not isinstance(item, str) or not ENTITY_RE.fullmatch(item) for item in value):
-            fail(f"calendar.{key} muss eine Liste gültiger calendar.*-Entitäten sein.")
+        validate_entity_list(calendar.get(key, []), f"calendar.{key}")
     kiosk = config.get("kiosk")
     if not isinstance(kiosk, dict):
         fail("kiosk muss ein Objekt sein.")
+    for key in ("vacuum_status_entity", "vacuum_water_entity", "fridge_entity"):
+        validate_optional_entity(kiosk.get(key), f"kiosk.{key}")
+    if not isinstance(kiosk.get("warning_entities", []), list):
+        fail("kiosk.warning_entities muss eine Liste sein.")
+    validate_entity_list(kiosk.get("warning_entities", []), "kiosk.warning_entities")
     music = config.get("music")
     if not isinstance(music, dict):
         fail("music muss ein Objekt sein.")
-    if music.get("media_player"):
-        validate_entity(music["media_player"], "music.media_player")
-    if music.get("playlists_script"):
-        validate_entity(music["playlists_script"], "music.playlists_script")
+    validate_optional_entity(music.get("media_player"), "music.media_player")
+    validate_optional_entity(music.get("playlists_script"), "music.playlists_script")
     radio = config.get("radio")
     if not isinstance(radio, dict):
         fail("radio muss ein Objekt sein.")
-    if radio.get("media_player"):
-        validate_entity(radio["media_player"], "radio.media_player")
+    validate_optional_entity(radio.get("media_player"), "radio.media_player")
 
 
 def download(url, destination, timeout=60):
@@ -90,7 +103,6 @@ def parse_args():
     parser.add_argument("--version", default=DEFAULT_VERSION, help=f"Paketversion (Standard {DEFAULT_VERSION})")
     parser.add_argument("--base-url", default=DEFAULT_BASE, help="Basis-URL für Releases/Installer")
     parser.add_argument("--dry-run", action="store_true", help="Nur prüfen, nichts schreiben")
-    parser.add_argument("--force-intents", action="store_true", help="Bestehende intents.yaml überschreiben")
     return parser.parse_args()
 
 
@@ -105,8 +117,7 @@ def main():
         fail(
             f"Konfigurationsdatei fehlt: {config_path}\n"
             f"Vorlage herunterladen:\n"
-            f"  curl -fsSLO {args.base_url}/config/jarvis.config.example.json\n"
-            f"  cp jarvis.config.example.json /config/jarvis.json\n"
+            f"  curl -fsSL {args.base_url.rstrip('/')}/config/jarvis.config.example.json -o /config/jarvis.json\n"
             f"  nano /config/jarvis.json"
         )
     try:
@@ -155,15 +166,18 @@ def main():
             archive.extractall(extract_dir)
 
         integration_src = extract_dir / "custom_components" / "diwie_ai_broker"
+        if not integration_src.is_dir():
+            fail("Paket ist unvollständig (custom_components/diwie_ai_broker fehlt).")
         sentences_src = extract_dir / "custom_sentences" / "de"
-        intents_src = extract_dir / "intents.yaml"
-        if not integration_src.is_dir() or not sentences_src.is_dir() or not intents_src.is_file():
-            fail("Paket ist unvollständig (custom_components/diwie_ai_broker, custom_sentences/de, intents.yaml fehlen).")
+        if not sentences_src.is_dir():
+            sentences_src = integration_src / "sentences" / "de"
+        if not sentences_src.is_dir():
+            fail("Paket ist unvollständig (Satzmuster fehlen).")
 
         timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         backup = ha_config / f"jarvis-backup-{timestamp}"
         backed_up = False
-        for relative in ("custom_components/diwie_ai_broker", "custom_sentences/de", "intents.yaml", "jarvis.json"):
+        for relative in ("custom_components/diwie_ai_broker", "custom_sentences/de", "jarvis.json", "intents.yaml"):
             source = ha_config / relative
             if source.exists():
                 destination = backup / relative
@@ -189,41 +203,20 @@ def main():
         for sentence_file in sentences_src.glob("*.yaml"):
             shutil.copy2(sentence_file, sentences_dst / sentence_file.name)
 
-        intents_text = intents_src.read_text(encoding="utf-8")
-        if "@@SHOPPING_TODO_ENTITY@@" not in intents_text:
-            fail("Paket-Template intents.yaml enthält keinen Shopping-Platzhalter.")
-        intents_text = intents_text.replace("@@SHOPPING_TODO_ENTITY@@", config["shopping_todo_entity"].strip())
-        intents_target = ha_config / "intents.yaml"
-        existing_intents = intents_target.read_text(encoding="utf-8") if intents_target.is_file() else ""
-        if existing_intents and MARKER not in existing_intents and not args.force_intents:
-            conflict = ha_config / "intents.jarvis.yaml"
-            conflict.write_text(intents_text, encoding="utf-8")
-            print(f"  WARNUNG: bestehende {intents_target} bleibt erhalten; Jarvis-Intents nach {conflict} geschrieben.")
-        else:
-            intents_target.write_text(intents_text, encoding="utf-8")
-
         target_config = ha_config / "jarvis.json"
         if config_path != target_config:
             target_config.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-        result = subprocess.run([sys.executable, "-m", "compileall", "-q", str(integration_dst)], capture_output=True, text=True)
-        if result.returncode != 0:
-            fail("Python-Prüfung der installierten Integration fehlgeschlagen:\n" + result.stderr)
+        for source in sorted(integration_src.rglob("*.py")):
+            compile(source.read_text(encoding="utf-8-sig"), str(source), "exec")
         print("  Installation abgeschlossen.")
 
-    configuration = ha_config / "configuration.yaml"
-    configuration_text = configuration.read_text(encoding="utf-8") if configuration.is_file() else ""
     print("\nNächste Schritte:")
-    if "diwie_ai_broker:" not in configuration_text or "intent_script:" not in configuration_text:
-        print("  In /config/configuration.yaml ergänzen/zusammenführen:")
-        print("    diwie_ai_broker:")
-        print("      weather_entity: weather.forecast_home")
-        print("    intent_script: !include intents.yaml")
-    else:
-        print("  /config/configuration.yaml enthält bereits diwie_ai_broker und intent_script.")
-    print("  Danach Home Assistant neu starten.")
-    print("  Hinweis: Bei einer bestehenden intents.yaml die Jarvis-Handler ggf. zusammenführen.")
-    print("  Der Broker ist optional und wird nicht automatisch aktiviert.")
+    print("  1. Home Assistant neu starten.")
+    print("  2. Optional im Browser unter Einstellungen > Geräte & Dienste > Integration")
+    print("     hinzufügen > Diwie AI Broker wählen und 'Jarvis lokal einrichten' öffnen.")
+    print("     Dort lassen sich alle Entitäten und Geräte bequem im Browser ändern.")
+    print("  3. Der Diwie AI Broker ist optional und wird nicht automatisch aktiviert.")
 
 
 if __name__ == "__main__":

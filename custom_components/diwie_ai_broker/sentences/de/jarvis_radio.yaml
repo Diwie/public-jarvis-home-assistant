@@ -1,0 +1,57 @@
+language: de
+intents:
+  JarvisRadioPlay:
+    data:
+      - sentences:
+          - "spiele [bitte] [das] radio {station}"
+          - "spiel [bitte] [das] radio {station}"
+          - "spiele [bitte] [das] radio {station} an"
+          - "starte [bitte] [das] radio {station}"
+          - "schalte [bitte] [das] radio {station} ein"
+          - "mach [bitte] [das] radio {station} an"
+          - "radio {station} an"
+  JarvisRadioStation:
+    data:
+      - sentences:
+          - "spiele [bitte] den sender {station}"
+          - "spiel [bitte] den sender {station}"
+          - "schalte [bitte] den sender {station} ein"
+  JarvisRadioStop:
+    data:
+      - sentences:
+          - "radio aus"
+          - "schalte [bitte] [das] radio aus"
+          - "mach [bitte] [das] radio aus"
+          - "stoppe [bitte] [das] radio"
+          - "stopp [bitte] [das] radio"
+          - "beende [bitte] [das] radio"
+          - "radio stopp"
+          - "radio stoppen"
+  JarvisRadioStatus:
+    data:
+      - sentences:
+          - "welches radio läuft"
+          - "welches radio läuft gerade"
+          - "was läuft im radio"
+          - "was läuft gerade im radio"
+          - "welcher sender läuft"
+          - "welcher sender läuft gerade"
+          - "läuft radio"
+          - "ist das radio an"
+  JarvisRadioLouder:
+    data:
+      - sentences:
+          - "radio lauter"
+          - "mach [bitte] [das] radio lauter"
+          - "dreh [bitte] [das] radio lauter"
+          - "radio laut"
+  JarvisRadioQuieter:
+    data:
+      - sentences:
+          - "radio leiser"
+          - "mach [bitte] [das] radio leiser"
+          - "dreh [bitte] [das] radio leiser"
+          - "radio leise"
+lists:
+  station:
+    wildcard: true

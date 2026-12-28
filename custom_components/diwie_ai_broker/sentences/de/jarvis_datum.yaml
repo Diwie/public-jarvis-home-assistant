@@ -1,0 +1,12 @@
+language: de
+intents:
+  HassGetCurrentDate:
+    data:
+      - sentences:
+          - "welcher wochentag ist heute"
+          - "welcher tag ist heute"
+          - "welches datum ist heute"
+          - "welches datum haben wir heute"
+          - "was für ein tag ist heute"
+          - "den wievielten haben wir heute"
+          - "der wievielte ist heute"

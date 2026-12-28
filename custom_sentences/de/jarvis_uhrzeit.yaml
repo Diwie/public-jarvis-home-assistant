@@ -1,0 +1,13 @@
+language: de
+intents:
+  HassGetCurrentTime:
+    data:
+      - sentences:
+          - "wie spät ist das"
+          - "spät ist das"
+          - "spät ist es"
+          - "wie spät ist es"
+          - "wie spät ist es denn"
+          - "wie spät ist es jetzt"
+          - "wie spät ist"
+          - "wie spät ist jetzt"

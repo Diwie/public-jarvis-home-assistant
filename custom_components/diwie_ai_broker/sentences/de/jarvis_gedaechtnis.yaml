@@ -1,0 +1,31 @@
+language: de
+intents:
+  JarvisMemoryRemember:
+    data:
+      - sentences:
+          - "(merk|merke) (dir|dir das|es dir) [bitte] {text}"
+          - "notiere [dir] [bitte] {text}"
+          - "schreib (dir|es dir) [bitte] auf {text}"
+        slots:
+          list: jarvis_memory
+  JarvisMemoryRecall:
+    data:
+      - sentences:
+          - "was hast du [dir] (zu|über|von|für) {topic} gemerkt"
+          - "was hast du [dir] gemerkt"
+          - "was steht in deinem gedächtnis"
+          - "was hast du im gedächtnis"
+        slots:
+          list: jarvis_memory
+  JarvisMemoryForget:
+    data:
+      - sentences:
+          - "vergiss [bitte] {topic}"
+          - "(lösch|lösche|entferne|streiche) [bitte] {topic} (aus|von) (deinem|dem) gedächtnis"
+        slots:
+          list: jarvis_memory
+lists:
+  text:
+    wildcard: true
+  topic:
+    wildcard: true

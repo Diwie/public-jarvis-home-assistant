@@ -1,0 +1,95 @@
+{
+  "language": "de",
+  "intents": {
+    "DiwieKioskKitchen": {
+      "data": [
+        {
+          "sentences": [
+            "Wie warm ist es in der Küche"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskLiving": {
+      "data": [
+        {
+          "sentences": [
+            "Wie warm ist es im Wohnzimmer",
+            "Wie warm ist es in der Stube"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskOutside": {
+      "data": [
+        {
+          "sentences": [
+            "Wie warm ist es draußen",
+            "Wie kalt ist es draußen"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskGarden": {
+      "data": [
+        {
+          "sentences": [
+            "Wie warm ist es im Gartenhaus"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskFuel": {
+      "data": [
+        {
+          "sentences": [
+            "Wo ist E10 am günstigsten",
+            "Wo kann ich am günstigsten E10 tanken"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskWarnings": {
+      "data": [
+        {
+          "sentences": [
+            "Gibt es eine Wetterwarnung",
+            "Gibt es Warnungen"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskVacuum": {
+      "data": [
+        {
+          "sentences": [
+            "Was macht der Staubsauger",
+            "Was macht Rocki"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskWater": {
+      "data": [
+        {
+          "sentences": [
+            "Fehlt dem Staubsauger Wasser",
+            "Braucht der Staubsauger Wasser",
+            "Fehlt Rocki Wasser",
+            "Braucht Rocki Wasser"
+          ]
+        }
+      ]
+    },
+    "DiwieKioskFridge": {
+      "data": [
+        {
+          "sentences": [
+            "Ist der Kühlschrank offen",
+            "Ist die Kühlschranktür offen"
+          ]
+        }
+      ]
+    }
+  }
+}

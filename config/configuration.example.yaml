@@ -1,9 +1,6 @@
-# Add or merge these entries into /config/configuration.yaml.
-
-# The local intents are registered when this YAML section exists.
-# weather_entity is used by the weather questions (local weather data).
+# Optional. Local Jarvis functions and broker pairing run in the UI.
+# Add this section to /config/configuration.yaml only if weather questions
+# should prefer an already paired broker with "prepared-weather" capability.
 diwie_ai_broker:
   weather_entity: weather.forecast_home
-
-# Shopping-list intent_script handlers installed by install.sh.
-intent_script: !include intents.yaml
+  weather_broker_instance_id: 00000000-0000-0000-0000-000000000000

@@ -2,82 +2,96 @@
 
 ## Voraussetzungen
 
-- Home Assistant (getestet mit Home Assistant Core 2026.x / Assist)
-- SSH-Zugang auf den Home-Assistant-Host oder Advanced SSH & Web Terminal
-- `python3` im SSH-Add-on/Container (ist im offiziellen SSH-Add-on vorhanden)
+- Home Assistant 2026.11 oder neuer (für den integrierten Marketplace)
+- Für die Marketplace-Installation: öffentliches GitHub-Repository und eine
+  GitHub-Verbindung in Home Assistant
+- Alternativ SSH-Zugang (z. B. Advanced SSH & Web Terminal) mit `python3`
 
-Die Installation kopiert nur die Jarvis-Laufzeitdateien in `/config` und
-erstellt vorher eine Sicherung. Bestehende Home-Assistant-Konfigurationen werden
-nicht automatisch überschrieben; `configuration.yaml` wird nicht verändert.
+## Variante A: Browser / Home Assistant Marketplace
 
-## 1. Konfiguration vorbereiten
+1. In Home Assistant **Einstellungen > Marketplace** öffnen und die
+   Marketplace-Warnung bestätigen.
+2. Oben rechts **Add from link** öffnen und
+   `https://github.com/Diwie/public-jarvis-home-assistant` hinzufügen
+   (Typ **Integration**, falls die Erkennung nachfragt).
+3. Das Repository öffnen und **Install** auswählen.
+4. Im Einrichtungsdialog **Jarvis lokal einrichten (ohne Broker)** wählen,
+   Wetterentität und Einkaufsliste auswählen und abschließen.
+5. **Home Assistant neu starten**, damit die mitgelieferten Satzmuster unter
+   `/config/custom_sentences/de/` geladen werden.
+6. Optional erneut **Einstellungen > Geräte & Dienste > Diwie AI Broker >
+   Konfigurieren** öffnen, um Kalender, Kiosk-, Sauger-, Kühlschrank-, Musik-
+   und Radio-Entitäten im Browser zuzuweisen.
+
+Die Integration registriert alle lokalen Intents selbst; `configuration.yaml`
+und `intents.yaml` müssen für die lokalen Funktionen nicht mehr geändert werden.
+Ein separater Diwie AI Broker kann später über denselben Einrichtungsdialog
+verbunden werden.
+
+## Variante B: SSH-Installer
+
+Der SSH-Weg nutzt `install.sh` und das versionierte ZIP-Paket unter `dist/`.
+Der Installer prüft die SHA256-Summe, sichert bestehende Dateien und installiert
+Integration, Satzmuster und `/config/jarvis.json`.
+
+### 1. Konfiguration vorbereiten
 
 ```bash
-curl -fsSLO https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main/config/jarvis.config.example.json
-cp jarvis.config.example.json /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/config/jarvis.config.example.json -o /config/jarvis.json
 nano /config/jarvis.json
 ```
 
-In `/config/jarvis.json` alle Entitäten an die eigene Home-Assistant-Instanz
-anpassen. Die Schlüssel und Beispiele sind in
-[`docs/CUSTOMIZE.md`](CUSTOMIZE.md) beschrieben.
+In `/config/jarvis.json` die Entitäten an die eigene Home-Assistant-Instanz
+anpassen. Die Schlüssel und Beispiele stehen in
+[`CUSTOMIZE.md`](CUSTOMIZE.md).
 
-## 2. Installieren
-
-```bash
-curl -fsSL https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main/install.sh | bash -s -- --config /config/jarvis.json
-```
-
-Alternativ mit heruntergeladenem Installer:
+### 2. Installieren
 
 ```bash
-curl -fsSL https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main/install.sh -o /tmp/jarvis-install.sh
-bash /tmp/jarvis-install.sh --config /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/install.sh | bash -s -- --config /config/jarvis.json
 ```
 
-Der Installer:
+Bei Verwendung des Gitea-Spiegels die Basis-URL mitgeben:
 
-- lädt das versionierte Paket `jarvis-home-assistant-0.1.0.zip` und prüft die
-  SHA256-Prüfsumme,
-- sichert bestehende Dateien nach `/config/jarvis-backup-<zeitstempel>/`,
-- installiert die Integration nach
-  `/config/custom_components/diwie_ai_broker/`,
-- kopiert die deutschen Satzmuster nach `/config/custom_sentences/de/`,
-- erzeugt `/config/intents.yaml` aus dem Template mit der Einkaufslisten-Entität,
-- kopiert die Konfiguration nach `/config/jarvis.json`,
-- prüft die Python-Dateien mit `compileall`.
+```bash
+BASE=https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main
+curl -fsSL "$BASE/config/jarvis.config.example.json" -o /config/jarvis.json
+curl -fsSL "$BASE/install.sh" | bash -s -- --base-url "$BASE" --config /config/jarvis.json
+```
 
 Optionen: `--dry-run`, `--package <zip>`, `--ha-config <pfad>`,
-`--version <version>`, `--base-url <url>`, `--force-intents`.
+`--version <version>`, `--base-url <url>`.
 
-## 3. `configuration.yaml` ergänzen
+### 3. Home Assistant neu starten
 
-In `/config/configuration.yaml` müssen die Jarvis-Intents geladen werden.
-Wenn die Einträge noch fehlen, diese Zeilen ergänzen (bestehende `intent_script`-
- oder `diwie_ai_broker`-Einträge zusammenführen):
+Nach dem Neustart sind die lokalen Intents aktiv. Optional lässt sich die
+Integration im Browser unter **Einstellungen > Geräte & Dienste > Integration
+hinzufügen > Diwie AI Broker** als „Jarvis lokal einrichten“ hinzufügen, um die
+Einstellungen künftig über **Konfigurieren** zu bearbeiten.
+
+### Optionales YAML für Broker-Wetter
+
+Lokale Funktionen und die Broker-Verbindung laufen über die Oberfläche. Nur
+wenn Wetterfragen bevorzugt über einen vorhandenen Broker mit
+`prepared-weather`-Fähigkeit laufen sollen, kann zusätzlich in
+`/config/configuration.yaml` eingetragen werden:
 
 ```yaml
 diwie_ai_broker:
   weather_entity: weather.forecast_home
-intent_script: !include intents.yaml
+  weather_broker_instance_id: 00000000-0000-0000-0000-000000000000
 ```
-
-Wenn bereits eine andere `intents.yaml` genutzt wird, legt der Installer die
-Jarvis-Datei als `/config/intents.jarvis.yaml` ab und weist darauf hin, die
-Shopping-Intents manuell zusammenzuführen.
-
-## 4. Home Assistant neu starten
-
-Nach dem Neustart die Assist-Pipeline prüfen (bevorzugt lokale Intents). Die
-Integration ist **optional**: Ohne eingetragenen Diwie-AI-Broker funktionieren
-alle lokalen Intents; der Broker wird separat in Home Assistant gekoppelt.
 
 ## Deinstallation / Rückfall
 
-Die Sicherung `/config/jarvis-backup-<zeitstempel>/` enthält die vorherigen
-Dateien. Für einen Rückfall `custom_components/diwie_ai_broker`,
-`custom_sentences/de`, `intents.yaml` und `jarvis.json` aus dieser Sicherung
-zurückkopieren und Home Assistant neu starten.
+Bei der SSH-Installation enthält `/config/jarvis-backup-<zeitstempel>/` die
+vorherigen Dateien. Für einen Rückfall die gesicherten Dateien
+`custom_components/diwie_ai_broker`, `custom_sentences/de`, `jarvis.json`
+(und ggf. `intents.yaml`) zurückkopieren und Home Assistant neu starten.
+
+Bei der Marketplace-Installation kann die Integration in der Marketplace-Ansicht
+deinstalliert werden; `/config/jarvis.json` und die kopierten Satzmuster bleiben
+dabei erhalten und können bei Bedarf manuell entfernt werden.
 
 ## Demo-Video
 
