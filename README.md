@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/jarvis-eye.png" alt="Jarvis Auge – Projektlogo" width="180">
+</p>
+
 # Jarvis Home Assistant
 
 Ein lokaler, deutschsprachiger Familien-Sprachassistent auf Basis von Home
@@ -64,9 +68,9 @@ Im Home-Assistant-Add-on **Advanced SSH & Web Terminal** (oder per SSH) mit
 `python3`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.0/config/jarvis.config.example.json -o /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.1/config/jarvis.config.example.json -o /config/jarvis.json
 nano /config/jarvis.json
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.0/install.sh | bash -s -- --config /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.1/install.sh | bash -s -- --config /config/jarvis.json
 ```
 
 Danach Home Assistant neu starten. Der Installer prüft die SHA256-Summe, sichert

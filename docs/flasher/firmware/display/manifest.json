@@ -1,12 +1,12 @@
 {
   "$schema": "https://esphome.github.io/esp-web-tools/manifest.schema.json",
   "name": "Jarvis Display",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "summary": "Öffentlicher Jarvis-Demo-Build für ESP32-4848S040. Generischer Build ohne private Zugangsdaten oder Entitäten. Fallback-WLAN: Jarvis-Display-Setup / jarvis-setup.",
-  "release_url": "https://github.com/Diwie/public-jarvis-home-assistant/releases/tag/v0.3.0",
+  "release_url": "https://github.com/Diwie/public-jarvis-home-assistant/releases/tag/v0.3.1",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
@@ -19,7 +19,7 @@
       "ota": {
         "path": "jarvis-display.ota.bin",
         "md5": "bd2964df6f8d7b25b42a0a83022080e9",
-        "summary": "Jarvis display Demo-Build 0.3.0 – ESPHome 2026.11.1"
+        "summary": "Jarvis display Demo-Build 0.3.1 – ESPHome 2026.11.1"
       }
     }
   ]

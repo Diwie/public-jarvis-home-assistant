@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jarvis Geräte-Flasher</title>
   <meta name="description" content="Jarvis Display und Jarvis Voice im Browser über USB flashen.">
+  <link rel="icon" type="image/png" href="../assets/jarvis-eye.png">
   <style>
     :root {
       --bg: #030c28;
@@ -29,6 +30,14 @@
     }
     main { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
     header { margin-bottom: 2rem; }
+    .header-row { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .header-logo {
+      width: 132px;
+      height: 132px;
+      border-radius: 1.2rem;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .4), 0 0 35px rgba(0, 223, 245, .16);
+    }
     .brand { color: var(--cyan); letter-spacing: .18em; font-size: .8rem; font-weight: 700; }
     h1 { margin: .35rem 0 .5rem; font-size: clamp(2rem, 5vw, 3.2rem); color: var(--green); }
     p.lead { color: var(--muted); max-width: 46rem; line-height: 1.6; }
@@ -107,8 +116,13 @@
 <body>
 <main>
   <header>
-    <div class="brand">JARVIS HOME ASSISTANT · BROWSER-FLASHER</div>
-    <h1>Gerät im Browser flashen</h1>
+    <div class="header-row">
+      <img class="header-logo" src="../assets/jarvis-eye.png" alt="Jarvis Auge – Projektlogo">
+      <div>
+        <div class="brand">JARVIS HOME ASSISTANT · BROWSER-FLASHER</div>
+        <h1>Gerät im Browser flashen</h1>
+      </div>
+    </div>
     <p class="lead">
       Hier kannst du die öffentliche Jarvis-Demo-Firmware für das Display und das Sprachgerät
       direkt über USB in einem unterstützten Browser installieren. Keine ESPHome- oder

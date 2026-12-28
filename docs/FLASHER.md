@@ -1,5 +1,9 @@
 # Geräte im Browser flashen
 
+<p>
+  <img src="assets/jarvis-eye.png" alt="Jarvis Auge – Projektlogo" width="120">
+</p>
+
 Die öffentliche Flash-Seite liegt unter:
 
 **https://diwie.github.io/public-jarvis-home-assistant/flasher/**
