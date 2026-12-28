@@ -64,9 +64,9 @@ Im Home-Assistant-Add-on **Advanced SSH & Web Terminal** (oder per SSH) mit
 `python3`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.2.3/config/jarvis.config.example.json -o /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.0/config/jarvis.config.example.json -o /config/jarvis.json
 nano /config/jarvis.json
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.2.3/install.sh | bash -s -- --config /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.0/install.sh | bash -s -- --config /config/jarvis.json
 ```
 
 Danach Home Assistant neu starten. Der Installer prüft die SHA256-Summe, sichert
@@ -76,6 +76,16 @@ Bei Verwendung des Gitea-Spiegels die Gitea-Raw-URL als `--base-url` übergeben:
 `https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant/raw/branch/main`
 
 Details: [Installation](docs/INSTALL.md) · [Anpassung](docs/CUSTOMIZE.md).
+
+## Geräte im Browser flashen (ESP Web Tools)
+
+Jarvis Display (ESP32-4848S040) und Jarvis Voice (M5Stack Atom VoiceS3R) können
+über eine HTTPS-Seite direkt per USB im Browser geflasht werden:
+
+**[Jarvis Geräte-Flasher öffnen](https://diwie.github.io/public-jarvis-home-assistant/flasher/)**
+
+Details, Fallback-WLAN-Zugänge und verwendete generische Entitäten stehen in
+[`docs/FLASHER.md`](docs/FLASHER.md).
 <!-- ha-marketplace:exclude-end -->
 
 ## Anpassung

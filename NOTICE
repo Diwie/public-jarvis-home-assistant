@@ -9,5 +9,8 @@ parts of it must retain this NOTICE, the copyright notice and the clearly
 visible credit "Diwie / Steve Jüstel" (for example in the documentation,
 about page or release notes). Modified versions must be marked as modified.
 
-The demo video media/jarvis-display-demo-2026-12-28.mp4 is part of this
-project and is provided under the same attribution terms.
+The demo video media/jarvis-display-demo-2026-12-28.mp4, the compiled
+firmware binaries, flasher manifests and flasher page under docs/flasher/
+are part of this project and are provided under the same attribution terms.
+The display firmware embeds the DejaVuSans font under its own license; see
+docs/flasher/licenses/LICENSE_DEJAVU.txt.

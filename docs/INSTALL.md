@@ -41,7 +41,7 @@ Integration, Satzmuster und `/config/jarvis.json`.
 ### 1. Konfiguration vorbereiten
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.2.3/config/jarvis.config.example.json -o /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.0/config/jarvis.config.example.json -o /config/jarvis.json
 nano /config/jarvis.json
 ```
 
@@ -52,7 +52,7 @@ anpassen. Die Schlüssel und Beispiele stehen in
 ### 2. Installieren
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.2.3/install.sh | bash -s -- --config /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.3.0/install.sh | bash -s -- --config /config/jarvis.json
 ```
 
 Bei Verwendung des Gitea-Spiegels die Basis-URL mitgeben:
@@ -96,6 +96,13 @@ vorherigen Dateien. Für einen Rückfall die gesicherten Dateien
 Bei der Marketplace-Installation kann die Integration in der Marketplace-Ansicht
 deinstalliert werden; `/config/jarvis.json` und die kopierten Satzmuster bleiben
 dabei erhalten und können bei Bedarf manuell entfernt werden.
+
+## Geräte per Browser flashen
+
+Jarvis Display und Jarvis Voice können über ESP Web Tools direkt im Browser
+geflasht werden:
+**[Jarvis Geräte-Flasher öffnen](https://diwie.github.io/public-jarvis-home-assistant/flasher/)**.
+Details und Hinweise stehen in [`FLASHER.md`](FLASHER.md).
 
 ## Demo-Video
 

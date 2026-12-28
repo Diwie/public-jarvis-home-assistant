@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis Geräte-Flasher</title>
+  <meta name="description" content="Jarvis Display und Jarvis Voice im Browser über USB flashen.">
+  <style>
+    :root {
+      --bg: #030c28;
+      --panel: #081735;
+      --panel2: #0a2047;
+      --line: #17345a;
+      --cyan: #00dff5;
+      --green: #a5ef19;
+      --text: #e9faff;
+      --muted: #9ab0c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(0, 223, 245, .12), transparent 35rem),
+        radial-gradient(circle at 10% 80%, rgba(165, 239, 25, .08), transparent 30rem),
+        var(--bg);
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { margin-bottom: 2rem; }
+    .brand { color: var(--cyan); letter-spacing: .18em; font-size: .8rem; font-weight: 700; }
+    h1 { margin: .35rem 0 .5rem; font-size: clamp(2rem, 5vw, 3.2rem); color: var(--green); }
+    p.lead { color: var(--muted); max-width: 46rem; line-height: 1.6; }
+    .notice {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: rgba(8, 23, 53, .85);
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+    }
+    .notice strong { color: var(--cyan); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: linear-gradient(180deg, rgba(8, 23, 53, .95), rgba(3, 12, 40, .98));
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      padding: 1.35rem;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    }
+    .card h2 { margin: 0 0 .25rem; color: var(--green); font-size: 1.35rem; }
+    .card .sub { margin: 0 0 1rem; color: var(--cyan); font-size: .85rem; font-weight: 600; }
+    .card img, .card .device-art {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: .8rem;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      margin-bottom: 1rem;
+    }
+    .card .device-art {
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-size: 4rem;
+    }
+    .card ul { margin: .75rem 0 1.1rem; padding-left: 1.2rem; color: var(--muted); line-height: 1.55; }
+    .card code {
+      color: var(--text);
+      background: rgba(0, 0, 0, .25);
+      padding: .1rem .35rem;
+      border-radius: .35rem;
+    }
+    .install-wrap { margin-top: 1rem; }
+    esp-web-install-button button,
+    .button {
+      appearance: none;
+      border: 1px solid var(--cyan);
+      border-radius: .65rem;
+      padding: .78rem 1.1rem;
+      font-weight: 800;
+      font-size: 1rem;
+      background: rgba(0, 223, 245, .12);
+      color: var(--text);
+      cursor: pointer;
+    }
+    esp-web-install-button button:hover,
+    .button:hover { background: rgba(0, 223, 245, .25); }
+    esp-web-install-button span { display: block; color: #ffb74d; margin-top: .6rem; }
+    details {
+      margin-top: 2rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(8, 23, 53, .75);
+      padding: 1rem 1.15rem;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--text); }
+    details ol, details p { color: var(--muted); line-height: 1.6; }
+    footer { margin-top: 2.5rem; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">JARVIS HOME ASSISTANT · BROWSER-FLASHER</div>
+    <h1>Gerät im Browser flashen</h1>
+    <p class="lead">
+      Hier kannst du die öffentliche Jarvis-Demo-Firmware für das Display und das Sprachgerät
+      direkt über USB in einem unterstützten Browser installieren. Keine ESPHome- oder
+      Python-Installation auf dem Rechner nötig.
+    </p>
+  </header>
+
+  <div class="notice">
+    <span aria-hidden="true">⚠️</span>
+    <div>
+      <strong>Vor dem Flashen:</strong> USB-Datenkabel verwenden, vorhandene Firmware und
+      Einstellungen sichern und das Gerät während der Installation nicht trennen. Die
+      öffentliche Firmware ist ein generischer Demo-Build ohne private Zugangsdaten oder
+      Entitäten. Der erste Flash erfolgt per USB; spätere Updates laufen über OTA/ESPHome.
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Jarvis Display</h2>
+      <p class="sub">ESP32-4848S040 · ESP32-S3 · 480 × 480 · ST7701S + GT911</p>
+      <img src="../assets/demo-frame.jpg" alt="Jarvis Display Oberfläche">
+      <ul>
+        <li>Lokaler Demo-Build mit generischen Entitäten aus der öffentlichen Beispielkonfiguration</li>
+        <li>Fallback-WLAN nach dem ersten Start: <code>Jarvis-Display-Setup</code> · Passwort <code>jarvis-setup</code></li>
+        <li>Danach über das Captive Portal die eigene WLAN-Verbindung einrichten</li>
+      </ul>
+      <div class="install-wrap">
+        <esp-web-install-button manifest="firmware/display/manifest.json">
+          <button slot="activate">Jarvis Display flashen</button>
+          <span slot="unsupported">Dieser Browser unterstützt WebSerial nicht. Bitte Chrome, Edge oder Firefox auf Desktop/Android verwenden.</span>
+          <span slot="not-allowed">WebSerial benötigt eine HTTPS-Verbindung.</span>
+        </esp-web-install-button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Jarvis Voice</h2>
+      <p class="sub">M5Stack Atom VoiceS3R · ESP32-S3 · Wake Word „Hey Jarvis“</p>
+      <div class="device-art" aria-hidden="true">🎙️</div>
+      <ul>
+        <li>Generischer Voice-Satellite-Build ohne private Entitäten oder Zugangsdaten</li>
+        <li>Fallback-WLAN nach dem ersten Start: <code>Jarvis-Voice-Setup</code> · Passwort <code>jarvis-setup</code></li>
+        <li>Nach der WLAN-Einrichtung in Home Assistant als ESPHome-Gerät hinzufügen und der Assist-Pipeline zuweisen</li>
+      </ul>
+      <div class="install-wrap">
+        <esp-web-install-button manifest="firmware/voice/manifest.json">
+          <button slot="activate">Jarvis Voice flashen</button>
+          <span slot="unsupported">Dieser Browser unterstützt WebSerial nicht. Bitte Chrome, Edge oder Firefox auf Desktop/Android verwenden.</span>
+          <span slot="not-allowed">WebSerial benötigt eine HTTPS-Verbindung.</span>
+        </esp-web-install-button>
+      </div>
+    </section>
+  </div>
+
+  <details>
+    <summary>Anleitung und Hinweise</summary>
+    <ol>
+      <li>Gerät mit einem USB-Datenkabel an den Computer anschließen.</li>
+      <li>Passenden Flash-Button oben anklicken und im Browser den USB-Seriell-Port auswählen.</li>
+      <li>Installation abwarten. Bei Aufforderung „Erase device“ zustimmen bzw. bestätigen.</li>
+      <li>Nach dem Neustart mit dem WLAN-Hotspot des Geräts verbinden und über das Captive Portal das eigene WLAN konfigurieren.</li>
+      <li>Anschließend das Gerät in Home Assistant über die ESPHome-Integration hinzufügen.</li>
+    </ol>
+    <p>
+      Die öffentliche Display-Firmware nutzt generische Entitäts-IDs, z. B.
+      <code>sensor.outside_temperature</code>, <code>vacuum.robot_vacuum</code>,
+      <code>todo.shopping_list</code>, <code>media_player.plexamp</code> und
+      <code>calendar.family</code>. Für eigene Entitätsnamen muss die Firmware-Konfiguration
+      angepasst und selbst kompiliert werden. Die API-Verschlüsselung und das OTA-Passwort
+      sind im öffentlichen Demo-Build bewusst nicht gesetzt; Geräte daher nur im lokalen,
+      vertrauenswürdigen Netz betreiben.
+    </p>
+  </details>
+
+  <footer>
+    <p>
+      ESP Web Tools: <a href="https://esphome.github.io/esp-web-tools/">esphome.github.io/esp-web-tools</a>.
+      Projekt: <a href="https://github.com/Diwie/public-jarvis-home-assistant">GitHub</a> ·
+      <a href="https://git.diwie.eu/Diwie-Oeffentlich/public-jarvis-home-assistant">Gitea</a>.
+      Copyright © 2026 Diwie / Steve Jüstel · Apache-2.0 + Namensnennung (siehe NOTICE im Projekt).
+      Enthält DejaVuSans (Bitstream Vera/DejaVu-Lizenz, siehe LICENSE_DEJAVU.txt).
+    </p>
+  </footer>
+</main>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</body>
+</html>
