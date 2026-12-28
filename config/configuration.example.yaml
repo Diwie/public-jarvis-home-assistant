@@ -1,0 +1,9 @@
+# Add or merge these entries into /config/configuration.yaml.
+
+# The local intents are registered when this YAML section exists.
+# weather_entity is used by the weather questions (local weather data).
+diwie_ai_broker:
+  weather_entity: weather.forecast_home
+
+# Shopping-list intent_script handlers installed by install.sh.
+intent_script: !include intents.yaml

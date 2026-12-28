@@ -1,0 +1,55 @@
+{
+  "shopping_todo_entity": "todo.shopping_list",
+  "calendar": {
+    "family": ["calendar.family"],
+    "school": ["calendar.school"],
+    "choir": [],
+    "birthday": ["calendar.birthdays"],
+    "holiday": ["calendar.holidays"],
+    "vacation": ["calendar.vacation"],
+    "waste": ["calendar.waste"],
+    "extra": []
+  },
+  "kiosk": {
+    "temperatures": {
+      "kitchen": {
+        "label": "In der Küche",
+        "entity": "sensor.kitchen_temperature"
+      },
+      "living": {
+        "label": "Im Wohnzimmer",
+        "entity": "sensor.living_temperature"
+      },
+      "outside": {
+        "label": "Draußen",
+        "entity": "sensor.outside_temperature"
+      },
+      "garden": {
+        "label": "Im Gartenhaus",
+        "entity": "sensor.garden_temperature"
+      }
+    },
+    "fuel_stations": [
+      {
+        "label": "Tankstelle 1",
+        "entity": "sensor.fuel_price_1"
+      }
+    ],
+    "warning_entities": [
+      "binary_sensor.warning_region_1",
+      "binary_sensor.warning_region_2"
+    ],
+    "vacuum_name": "Rocki",
+    "vacuum_status_entity": "sensor.vacuum_status",
+    "vacuum_water_entity": "binary_sensor.vacuum_water_shortage",
+    "fridge_entity": "binary_sensor.fridge_door"
+  },
+  "music": {
+    "media_player": "media_player.plexamp",
+    "playlists_script": "script.jarvis_plex_playlists"
+  },
+  "radio": {
+    "media_player": "media_player.echo_kitchen",
+    "radio_name": "Alexa"
+  }
+}
