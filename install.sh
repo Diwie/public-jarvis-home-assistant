@@ -20,8 +20,8 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
-DEFAULT_BASE = "https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/refs/heads/main"
-DEFAULT_VERSION = "0.2.2"
+DEFAULT_BASE = "https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/v0.2.3"
+DEFAULT_VERSION = "0.2.3"
 ENTITY_RE = re.compile(r"^[a-z][a-z0-9_]*\.[a-z0-9_]+$")
 
 
