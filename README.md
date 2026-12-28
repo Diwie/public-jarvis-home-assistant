@@ -32,10 +32,15 @@ privaten Dateien.
   Cloud- oder Ollama-Fallback.
 
 <!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Diwie&repository=public-jarvis-home-assistant&category=integration)
+
 ## Installation im Browser (Home Assistant Marketplace)
 
 Voraussetzung: Home Assistant 2026.11 oder neuer mit dem eingebauten
-**Marketplace** und einer GitHub-Verbindung in Home Assistant.
+**Marketplace** und einer GitHub-Verbindung in Home Assistant. Der Button oben
+öffnet das Repository direkt im Marketplace; falls es noch nicht als
+Custom Repository bekannt ist, wird es dort mit Kategorie **Integration** zum
+Hinzufügen angeboten.
 
 1. **Einstellungen > Marketplace** öffnen.
 2. Oben rechts **Add from link** wählen und

@@ -1,5 +1,7 @@
 # Installation
 
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Diwie&repository=public-jarvis-home-assistant&category=integration)
+
 ## Voraussetzungen
 
 - Home Assistant 2026.11 oder neuer (für den integrierten Marketplace)
@@ -10,8 +12,10 @@
 ## Variante A: Browser / Home Assistant Marketplace
 
 1. In Home Assistant **Einstellungen > Marketplace** öffnen und die
-   Marketplace-Warnung bestätigen.
-2. Oben rechts **Add from link** öffnen und
+   Marketplace-Warnung bestätigen. Alternativ den Button oben anklicken:
+   Er öffnet `Diwie/public-jarvis-home-assistant` direkt im Marketplace und
+   bietet es bei Bedarf als Custom Repository (Kategorie **Integration**) an.
+2. Alternativ manuell oben rechts **Add from link** öffnen und
    `https://github.com/Diwie/public-jarvis-home-assistant` hinzufügen
    (Typ **Integration**, falls die Erkennung nachfragt).
 3. Das Repository öffnen und **Install** auswählen.
