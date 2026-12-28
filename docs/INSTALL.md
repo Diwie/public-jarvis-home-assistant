@@ -37,7 +37,7 @@ Integration, Satzmuster und `/config/jarvis.json`.
 ### 1. Konfiguration vorbereiten
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/config/jarvis.config.example.json -o /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/refs/heads/main/config/jarvis.config.example.json -o /config/jarvis.json
 nano /config/jarvis.json
 ```
 
@@ -48,7 +48,7 @@ anpassen. Die Schlüssel und Beispiele stehen in
 ### 2. Installieren
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/install.sh | bash -s -- --config /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/refs/heads/main/install.sh | bash -s -- --config /config/jarvis.json
 ```
 
 Bei Verwendung des Gitea-Spiegels die Basis-URL mitgeben:

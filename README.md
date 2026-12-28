@@ -59,9 +59,9 @@ Im Home-Assistant-Add-on **Advanced SSH & Web Terminal** (oder per SSH) mit
 `python3`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/config/jarvis.config.example.json -o /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/refs/heads/main/config/jarvis.config.example.json -o /config/jarvis.json
 nano /config/jarvis.json
-curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main/install.sh | bash -s -- --config /config/jarvis.json
+curl -fsSL https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/refs/heads/main/install.sh | bash -s -- --config /config/jarvis.json
 ```
 
 Danach Home Assistant neu starten. Der Installer prüft die SHA256-Summe, sichert
