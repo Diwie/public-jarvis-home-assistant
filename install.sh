@@ -21,7 +21,7 @@ from datetime import datetime
 from pathlib import Path
 
 DEFAULT_BASE = "https://raw.githubusercontent.com/Diwie/public-jarvis-home-assistant/main"
-DEFAULT_VERSION = "0.2.0"
+DEFAULT_VERSION = "0.2.1"
 ENTITY_RE = re.compile(r"^[a-z][a-z0-9_]*\.[a-z0-9_]+$")
 
 

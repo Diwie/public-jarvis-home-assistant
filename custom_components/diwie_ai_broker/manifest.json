@@ -1,12 +1,12 @@
 {
   "domain": "diwie_ai_broker",
   "name": "Diwie AI Broker",
-  "version": "0.2.0",
+  "codeowners": ["@Diwie"],
   "config_flow": true,
   "documentation": "https://github.com/Diwie/public-jarvis-home-assistant",
-  "issue_tracker": "https://github.com/Diwie/public-jarvis-home-assistant/issues",
-  "iot_class": "local_polling",
   "integration_type": "service",
-  "codeowners": ["@Diwie"],
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Diwie/public-jarvis-home-assistant/issues",
+  "version": "0.2.1",
   "zeroconf": ["_diwie-ai-broker._tcp.local."]
 }
